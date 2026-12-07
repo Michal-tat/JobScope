@@ -1,7 +1,7 @@
 CREATE SCHEMA IF NOT EXISTS silver;
 
 CREATE TABLE IF NOT EXISTS silver.jobs (
-    job_id        TEXT PRIMARY KEY,
+    job_id        BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     title         TEXT,
     company       TEXT,
     location      TEXT,
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS silver.jobs (
 
 CREATE TABLE IF NOT EXISTS silver.job_observations (
     observation_id BIGSERIAL PRIMARY KEY,
-    job_id         TEXT NOT NULL REFERENCES silver.jobs(job_id),
+    job_id         BIGINT NOT NULL REFERENCES silver.jobs(job_id),
     observed_date  DATE NOT NULL,
     search_term    TEXT NOT NULL,
     fetched_at     TIMESTAMPTZ NOT NULL,
