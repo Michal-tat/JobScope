@@ -1,0 +1,5 @@
+FROM apache/spark:4.1.1-python3
+
+USER root
+RUN pip3 install --no-cache-dir python-dotenv
+USER spark
