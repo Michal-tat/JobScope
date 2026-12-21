@@ -1,9 +1,6 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, date_format
 import os
-from dotenv import load_dotenv
-
-load_dotenv()
 
 user = os.getenv("POSTGRES_USER")
 password = os.getenv("POSTGRES_PASSWORD")
@@ -11,7 +8,11 @@ db_name = os.getenv("POSTGRES_DB")
 host = os.getenv("POSTGRES_HOST")
 port = os.getenv("POSTGRES_PORT")
 
-spark = SparkSession.builder.appName("silver_to_gold").getOrCreate()
+spark = (
+    SparkSession.builder
+    .appName("silver_to_gold")
+    .getOrCreate()
+)
 
 # read from postgres
 data = (
