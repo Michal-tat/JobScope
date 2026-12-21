@@ -21,9 +21,7 @@ services:
       - metanet1
 
   spark:
-    build:
-      context: .
-      dockerfile: Dockerfile.spark
+    image: apache/spark:4.1.1-python3
     depends_on:
       postgres:
         condition: service_healthy
