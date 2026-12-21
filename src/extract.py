@@ -23,5 +23,5 @@ raw_dict = json.loads(raw)
 type(raw_dict)
 print(raw_dict)
 
-with open("../data/raw.json", "w", encoding="utf-8") as file:
+with open("data/raw.json", "w", encoding="utf-8") as file:
     json.dump(raw_dict, file, ensure_ascii=False, indent=2)
