@@ -25,7 +25,9 @@ services:
       - metanet1
   transform:
     container_name: transform
-    image: apache/spark:4.1.1-python3
+    build: 
+      context: .
+      dockerfile: Dockerfile.spark
     depends_on:
       load:
         condition: service_completed_successfully
@@ -37,8 +39,7 @@ services:
       POSTGRES_PORT: "5432"
     volumes:
       - ./src:/app/src:ro
-      - ./jars:/app/jars:ro
-    command: /opt/spark/bin/spark-submit --conf spark.log.level=WARN --jars /app/jars/postgresql-42.7.4.jar /app/src/transform.py
+    command: /opt/spark/bin/spark-submit --conf spark.log.level=WARN /app/src/transform.py
     networks:
       - metanet1
   postgres:
