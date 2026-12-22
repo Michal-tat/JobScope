@@ -1,4 +1,46 @@
 services:
+  extract:
+    container_name: extract
+    build: .
+    command: python src/extract.py
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+  load:
+    container_name: load
+    build: .
+    command: python src/load.py
+    env_file: .env
+    depends_on: 
+      extract:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    volumes:
+      - ./data:/app/data
+    networks:
+      - metanet1
+  transform:
+    container_name: transform
+    image: apache/spark:4.1.1-python3
+    depends_on:
+      load:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    volumes:
+      - ./src:/app/src:ro
+      - ./jars:/app/jars:ro
+    command: /opt/spark/bin/spark-submit --conf spark.log.level=WARN --jars /app/jars/postgresql-42.7.4.jar /app/src/transform.py
+    networks:
+      - metanet1
   postgres:
     image: postgres:16
     container_name: jobscope-postgres
@@ -17,21 +59,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-    networks:
-      - metanet1
-
-  spark:
-    image: apache/spark:4.1.1-python3
-    depends_on:
-      postgres:
-        condition: service_healthy
-    env_file: .env
-    environment:
-      POSTGRES_HOST: postgres
-      POSTGRES_PORT: "5432"
-    volumes:
-      - ./src:/app/src:ro
-    command: ["sleep", "infinity"]
     networks:
       - metanet1
   metabase:
