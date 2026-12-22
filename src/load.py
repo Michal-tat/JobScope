@@ -45,3 +45,5 @@ with psycopg.connect(f"dbname={db_name} user={user} password={password} port={po
             print(row[1])
 
     conn.commit()
+
+    print("data loaded into postgreSQL database")

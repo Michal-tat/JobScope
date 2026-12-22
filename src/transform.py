@@ -30,6 +30,7 @@ data.show(5)
 df_time_format = data.withColumn("first_seen_at", date_format("first_seen_at", 'dd-MM-yyyy'))
 df_gold = df_time_format.dropna()
 
+print("transforming complete")
 df_gold.show(5)
 
 # load to postgres
@@ -38,3 +39,4 @@ df_gold.write.format("jdbc")\
     .option("driver", "org.postgresql.Driver").option("dbtable", "gold.jobs_analysis") \
     .option("user", user) \
     .option("password", password).mode("overwrite").save()
+print("data loaded into database")
