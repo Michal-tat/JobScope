@@ -19,7 +19,7 @@ with open("data/raw.json", "r", encoding="utf-8") as file:
 rows_jobs = [
     (
         job["title"],
-        job["company"],
+        job.get("company"),
         job["location"],
         job["link"]
     )

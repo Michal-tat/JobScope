@@ -18,7 +18,7 @@ all_jobs = []
 #query with pagination
 page = 1
 while page <= MAX_PAGES:
-    payload = { "keywords": "data engineer", "location": "Warszawa", "page": page, "ResultOnPage": 100}
+    payload = { "keywords": "data engineer", "location": "Kraków", "page": page, "ResultOnPage": 100}
     body = json.dumps(payload)
     connection.request('POST','/api/' + key, body, headers)
     response = connection.getresponse()
@@ -33,7 +33,7 @@ while page <= MAX_PAGES:
 
 
 if len(all_jobs) < raw_dict["totalCount"]:
-    print(f"warning: didn't fetched all available jobs")
+    print("warning: didn't fetch all available jobs")
 
 result = {"totalCount": raw_dict["totalCount"], "jobs": all_jobs}
 
